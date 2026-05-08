@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>CALICORE - Salud y Rendimiento</title>
+    
+    <meta name="theme-color" content="#0a0a0c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.json">
+    
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="icon" type="image/png" href="icon-192.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    
+    <div id="selection-screen" class="fade-in">
+        <header>
+            <div class="logo"><span class="gradient-text">CALI</span>CORE</div>
+        </header>
+        <main class="selection-container">
+            <h1>Elige tu sesión</h1>
+            <div class="selection-cards">
+                <div class="choice-card calistenia" onclick="showRoutine('calisthenia')">
+                    <div class="choice-icon">💪</div>
+                    <div class="choice-info">
+                        <h2>Calistenia</h2>
+                        <p>Fuerza e Hipertrofia</p>
+                    </div>
+                </div>
+                <div class="choice-card postural" onclick="showRoutine('postural')">
+                    <div class="choice-icon">🧘</div>
+                    <div class="choice-info">
+                        <h2>Postura</h2>
+                        <p>Salud y Alineación</p>
+                    </div>
+                </div>
+                <div class="choice-card nutrition" onclick="showRoutine('nutrition')">
+                    <div class="choice-icon">🍎</div>
+                    <div class="choice-info">
+                        <h2>Nutrición</h2>
+                        <p>Fases y Macros</p>
+                    </div>
+                </div>
+                <div class="choice-card health" onclick="showRoutine('health')">
+                    <div class="choice-icon">🏥</div>
+                    <div class="choice-info">
+                        <h2>Salud</h2>
+                        <p>Hábitos y Longevidad</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="app" class="hidden">
+        <header class="app-header">
+            <div class="header-left" onclick="goBack()">
+                <span class="back-arrow">←</span>
+                <div class="logo">
+                    <span class="gradient-text">CALI</span>CORE
+                </div>
+            </div>
+            <div class="date-display" id="current-date">-- de Mayo</div>
+        </header>
+
+        <nav class="calendar-nav" id="calendar">
+            <!-- Días inyectados vía JS -->
+        </nav>
+
+        <main id="main-content">
+            <section id="session-display" class="fade-in">
+                <!-- Sesiones inyectadas vía JS -->
+            </section>
+            
+            <section id="nutrition-display" class="fade-in hidden">
+                <!-- Nutrición inyectada vía JS -->
+            </section>
+
+            <section id="health-display" class="fade-in hidden">
+                <!-- Salud inyectada vía JS -->
+            </section>
+
+            <section id="info-section" class="fade-in hidden">
+                <!-- Info inyectada vía JS -->
+            </section>
+        </main>
+
+        <section id="volume-overview" class="glass-card">
+            <h3>Volumen Semanal (MAV)</h3>
+            <div class="stats-grid" id="stats-grid">
+                <!-- Stats inyectadas vía JS -->
+            </div>
+        </section>
+
+        <footer class="main-footer">
+            <div class="footer-note">Bloque: 8 - 22 Mayo 2026</div>
+        </footer>
+    </div>
+
+    <div id="warmup-overlay" class="overlay hidden">
+        <div class="overlay-content glass-card">
+            <h2>Calentamiento</h2>
+            <ul class="warmup-list">
+                <li><span>2m</span> Movilidad articular completa</li>
+                <li><span>3x8</span> Cat-cow + Scapular pulls</li>
+                <li><span>2x15</span> Band pull-aparts (toalla)</li>
+                <li><span>1-2s</span> Series de aproximación</li>
+            </ul>
+            <button onclick="closeWarmup()" class="btn-primary">¡Listo!</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(reg => console.log('SW registrado'))
+                    .catch(err => console.log('Error SW', err));
+            });
+        }
+    </script>
+</body>
+</html>
